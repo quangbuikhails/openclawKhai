@@ -239,6 +239,24 @@ Xoay `MCP_KHO_TOKEN`: sửa `secrets/mcp-kho.env`, tạo lại container (bướ
 
 Hoàn tác: `$OC mcp unset kho` (hoặc chép lại `openclaw.json.truoc-g503`), rồi `docker compose -p khai-pbs-kho --env-file ~/apps/openclaw/.env -f deploy/docker-compose.mcp-kho.yml down` (chỉ xóa `khai-mcp-kho`; mạng `khai-pbs_default` là external nên không bị xóa).
 
+## Soát kho (G5-05, D58)
+
+`scripts/soat-kho.sh` chạy `scripts/soat-kho.mjs` trong container tạm từ image OpenClaw đã ghim (`--rm`, `--network none`, `--read-only`, `--cap-drop ALL`, `no-new-privileges`, user 1000; kho và script gắn chỉ đọc). Không ghi vào kho, không gọi mạng, không đụng container đang chạy. Chỉ đọc dòng `OPENCLAW_IMAGE` trong `~/apps/openclaw/.env`.
+
+```bash
+cd ~/projects/khai-phien-ban-so
+scripts/soat-kho.sh                    # kho mặc định /mnt/d/KhoTriThuc, ngưỡng quá cũ 180 ngày
+scripts/soat-kho.sh --kho <thư mục> --qua-cu 365
+```
+
+- Lúc chạy: sau mỗi lần nạp, **trước khi commit kho** (để bí mật chưa vào lịch sử git); hằng tuần cùng lúc đăng nhập lại Drive (D44). Lịch tự chạy chốt ở G5-06.
+- Báo cáo: in ra màn hình và lưu `~/khai-logs/soat-kho-<yyyymmdd-HHMM>.txt` (giờ Việt Nam; chạy hai lần trong một phút thì ghi đè). Dòng đầu là tóm tắt (ngày giờ, số trang, số mục từng loại). Mỗi mục một dòng: `[CAO]` hoặc `[XEM]`, đường dẫn tương đối, dòng, loại, mô tả. Không in nội dung trang, không in giá trị khớp: mở trang trong Obsidian ở dòng đó để xem.
+- Các loại: **quá cũ** (`cap_nhat` quá ngưỡng ở `nguon/`, `wiki/`, `ghi-nho/`; `tinh_trang` trống hoặc `chua-ro`; wiki có `cap_nhat` cũ hơn trang nguồn); **bí mật** (mức cao: khóa, token, chuỗi hex từ 32 ký tự, email Service Account, iCal bí mật, dòng chỉ có "MẬT"/"TỐI MẬT"/"TUYỆT MẬT" hoặc có "Độ mật:", trong tệp `.json` khóa tên chứa token, secret, password, passwd, api key, access key, client secret mang chuỗi từ 16 ký tự không phải giữ chỗ; cần xem: ID lịch ở mọi nơi, link Sheets, Docs, Drive nằm ngoài `nguon/`, `wiki/`, `mau/`); **mồ côi** (trang `nguon/` chưa wiki nào ghi trong `nguon`; wiki có `nguon` trống); **liên kết gãy** (`nguon` của wiki trỏ trang không có hoặc ngoài `nguon/`; `[[…]]`, `[…](….md)` không tới tệp; trùng tên tệp báo "mơ hồ"; `nguon` của trang `nguon/` rỗng hoặc không phải link `https://drive.google.com/`); **phần đầu trang** (thiếu YAML, thiếu `cap_nhat`/`mang`, ngày sai `yyyy-mm-dd`, `mang` khác thư mục); **không quét được** (tệp nhị phân, trên 5 MB, symlink). Bỏ qua `.git/`; quét bí mật cả `.obsidian/`, `mau/`, README.
+- Mã thoát: `0` sạch, `1` có mục cần xem, `2` có mục mức cao, `3` lỗi chạy (kèm dòng `LỖI CHẠY: …`).
+- Kiểm kho sạch (trước và sau khi soát, sau khi xóa trang thử): `git -C /mnt/d/KhoTriThuc status --porcelain --untracked-files=all` phải rỗng (kèm `--untracked-files=all` để thấy cả tệp mới trong thư mục chưa theo dõi).
+- Xử lý: script không sửa, không di chuyển tệp; anh tự sửa trong Obsidian. Bí mật thật: thu hồi, xoay khóa trước, rồi mới sửa trang; nếu đã commit vào kho thì báo để xử lý lịch sử git kho. Văn bản mật: gỡ khỏi kho (D13).
+- Không làm: kiểm tiêu đề 11 cột bảng Kho số liệu, quét lịch sử git kho (G5-06), kiểm link có mở được không.
+
 ## MCP Google (G2-01B, spike)
 
 Server MCP nhỏ (`mcp-google/server.mjs`) chạy ở container riêng `khai-mcp-google`, dùng lại image OpenClaw đang ghim digest (Node và SDK MCP có sẵn trong `/app/node_modules`, không thêm package). HTTP trong mạng `khai-pbs_default`, không publish cổng. Chỉ thao tác đúng một bảng tính và một lịch theo `SPREADSHEET_ID`, `CALENDAR_ID` trong `secrets/mcp-google.env` (đổi tên từ `TEST_SPREADSHEET_ID`, `TEST_CALENDAR_ID` ở G2-04: phải sửa tệp này trước khi chạy lại). `SHEET_MODE`, `CAL_MODE` (`test` mặc định, hoặc `prod`) phải khớp tên bảng tính, lịch; chế độ `test` chỉ ghi vào việc có Nội dung cần xử lý bắt đầu `[TEST]`. Công cụ: `task_list`, `task_add`, `task_set_status`, `task_set_due`, `date_today`, `cal_*`; không có công cụ xóa dòng. `cal_create`, `cal_update`, `cal_delete` chỉ tác động sự kiện do trợ lý tạo (dấu `private.owner`, PLAN.md D25), sự kiện chủ tự tạo chỉ đọc; `CAL_MODE=test` bắt buộc tiêu đề bắt đầu `[TEST]`.
