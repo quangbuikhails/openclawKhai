@@ -132,6 +132,7 @@ Màn hình đồng ý OAuth ở chế độ Testing nên refresh token Drive h�
 
    Sửa dứt điểm: task Phát sinh "server Google đọc lại `oauth-token.json`" trong `docs/tasks.md`.
 4. Kiểm: `bash scripts/post-deploy-check.sh` dòng "đăng nhập Drive" phải ĐẠT, hạn mới sau 7 ngày.
+5. Sao lưu kho ngay: `scripts/sao-luu-kho.sh` (mục Sao lưu kho, D59).
 
 Xem lại Publish sang Production khi có tên miền đã xác minh (Google đòi trang chủ và chính sách riêng tư).
 
@@ -249,13 +250,71 @@ scripts/soat-kho.sh                    # kho mặc định /mnt/d/KhoTriThuc, ng
 scripts/soat-kho.sh --kho <thư mục> --qua-cu 365
 ```
 
-- Lúc chạy: sau mỗi lần nạp, **trước khi commit kho** (để bí mật chưa vào lịch sử git); hằng tuần cùng lúc đăng nhập lại Drive (D44). Lịch tự chạy chốt ở G5-06.
+- Lúc chạy: sau mỗi lần nạp, **trước khi commit kho** (để bí mật chưa vào lịch sử git); hằng tuần chạy qua `scripts/sao-luu-kho.sh` ngay sau đăng nhập lại Drive (mục Sao lưu kho, D59), không cần soát tay riêng.
 - Báo cáo: in ra màn hình và lưu `~/khai-logs/soat-kho-<yyyymmdd-HHMM>.txt` (giờ Việt Nam; chạy hai lần trong một phút thì ghi đè). Dòng đầu là tóm tắt (ngày giờ, số trang, số mục từng loại). Mỗi mục một dòng: `[CAO]` hoặc `[XEM]`, đường dẫn tương đối, dòng, loại, mô tả. Không in nội dung trang, không in giá trị khớp: mở trang trong Obsidian ở dòng đó để xem.
 - Các loại: **quá cũ** (`cap_nhat` quá ngưỡng ở `nguon/`, `wiki/`, `ghi-nho/`; `tinh_trang` trống hoặc `chua-ro`; wiki có `cap_nhat` cũ hơn trang nguồn); **bí mật** (mức cao: khóa, token, chuỗi hex từ 32 ký tự, email Service Account, iCal bí mật, dòng chỉ có "MẬT"/"TỐI MẬT"/"TUYỆT MẬT" hoặc có "Độ mật:", trong tệp `.json` khóa tên chứa token, secret, password, passwd, api key, access key, client secret mang chuỗi từ 16 ký tự không phải giữ chỗ; cần xem: ID lịch ở mọi nơi, link Sheets, Docs, Drive nằm ngoài `nguon/`, `wiki/`, `mau/`); **mồ côi** (trang `nguon/` chưa wiki nào ghi trong `nguon`; wiki có `nguon` trống); **liên kết gãy** (`nguon` của wiki trỏ trang không có hoặc ngoài `nguon/`; `[[…]]`, `[…](….md)` không tới tệp; trùng tên tệp báo "mơ hồ"; `nguon` của trang `nguon/` rỗng hoặc không phải link `https://drive.google.com/`); **phần đầu trang** (thiếu YAML, thiếu `cap_nhat`/`mang`, ngày sai `yyyy-mm-dd`, `mang` khác thư mục); **không quét được** (tệp nhị phân, trên 5 MB, symlink). Bỏ qua `.git/`; quét bí mật cả `.obsidian/`, `mau/`, README.
 - Mã thoát: `0` sạch, `1` có mục cần xem, `2` có mục mức cao, `3` lỗi chạy (kèm dòng `LỖI CHẠY: …`).
 - Kiểm kho sạch (trước và sau khi soát, sau khi xóa trang thử): `git -C /mnt/d/KhoTriThuc status --porcelain --untracked-files=all` phải rỗng (kèm `--untracked-files=all` để thấy cả tệp mới trong thư mục chưa theo dõi).
 - Xử lý: script không sửa, không di chuyển tệp; anh tự sửa trong Obsidian. Bí mật thật: thu hồi, xoay khóa trước, rồi mới sửa trang; nếu đã commit vào kho thì báo để xử lý lịch sử git kho. Văn bản mật: gỡ khỏi kho (D13).
-- Không làm: kiểm tiêu đề 11 cột bảng Kho số liệu, quét lịch sử git kho (G5-06), kiểm link có mở được không.
+- Không làm: kiểm tiêu đề 11 cột bảng Kho số liệu, quét lịch sử git kho (đã làm một lần ở G5-06), kiểm link có mở được không.
+
+## Sao lưu kho (G5-06, D59)
+
+`scripts/sao-luu-kho.sh` chạy trên WSL, theo thứ tự:
+
+1. Gọi `scripts/soat-kho.sh`:
+   - mã 2 (mức cao) hoặc 3 (lỗi): dừng, không nén, không tải;
+   - mã 1 (cần xem): vẫn sao lưu, ghi cảnh báo.
+2. Kiểm `obtained_at` của token Drive. Quá 6 ngày thì dừng, báo đăng nhập lại Drive trước.
+3. Nén kho bằng `tar -czf` thành `kho-tri-thuc-<yyyymmdd-HHMM>.tar.gz`:
+   - gồm `.git/`, loại `.obsidian/` và `.trash/`;
+   - tệp tạm đặt trong `~/.cache/sao-luu-kho.*` (quyền 700), xóa khi thoát.
+4. Chạy `scripts/sao-luu-kho-upload.mjs` trong container tạm từ image OpenClaw đã ghim:
+   - container: `--rm`, `--read-only`, `--cap-drop ALL`, `no-new-privileges`, user 1000, mạng mặc định chỉ để gọi Google;
+   - chỉ gắn, đều chỉ đọc: tệp nén, script, và hai tệp `secrets/google/oauth-client.json`, `oauth-token.json` (không gắn khóa Service Account);
+   - script tìm hoặc tạo thư mục Drive "Khải Phiên Bản Số/Sao lưu kho" (không chia sẻ), tải multipart, rồi giữ 8 bản mới nhất. Bản cũ hơn chuyển vào thùng rác Drive; chỉ đụng tệp đúng mẫu tên `kho-tri-thuc-<yyyymmdd-HHMM>.tar.gz` do script tạo;
+   - lỗi 429 hoặc 5xx thì thử lại một lần; không in token.
+
+Script không ghi vào kho, không đụng container đang chạy, không sửa `khai-mcp-google`.
+
+```bash
+cd ~/projects/khai-phien-ban-so
+scripts/sao-luu-kho.sh                 # kho mặc định /mnt/d/KhoTriThuc, giữ 8 bản
+scripts/sao-luu-kho.sh --giu 4         # giữ 4 bản (1–100)
+```
+
+**Nhịp:** mỗi tuần, ngay sau khi [đăng nhập lại Drive](#đăng-nhập-lại-drive-mỗi-tuần-g2c-03-d44) (token mới nên tải chắc chắn được). Lần chạy này thay cho lần soát kho tay hằng tuần của D58. Chưa có lịch tự chạy; bỏ sót nhiều tuần thì xét lại.
+
+**Báo cáo:** in ra màn hình và lưu `~/khai-logs/sao-luu-kho-<yyyymmdd-HHMM>.txt`. Báo cáo gồm:
+- dòng tóm tắt soát kho;
+- tên và kích thước bản nén;
+- dòng `Drive: đã tải … đang giữ N bản … chuyển thùng rác M bản`;
+- dòng cuối `Kết quả: …`.
+
+Báo cáo đầy đủ của soát kho nằm ở tệp `soat-kho-…` riêng.
+
+**Mã thoát:**
+- `0` xong;
+- `1` xong kèm cảnh báo (soát kho có mục cần xem);
+- `2` dừng vì soát kho mức cao;
+- `3` lỗi chạy.
+
+**Thông báo hay gặp:**
+- "đăng nhập lại Drive trước rồi chạy lại" hoặc "Drive cần đăng nhập lại": làm mục [Đăng nhập lại Drive](#đăng-nhập-lại-drive-mỗi-tuần-g2c-03-d44) rồi chạy lại.
+- "trên Drive đã có …": vừa chạy trong cùng phút; chờ sang phút sau.
+- "vượt 5 MB": cách tải multipart không nhận tệp lớn hơn; cần task bổ sung đường tải resumable.
+
+**Khôi phục** (tải tay, không cần script). Trên Drive, mở "Khải Phiên Bản Số/Sao lưu kho", tải bản mới nhất về `~/Downloads` (hoặc `/mnt/c/Users/<tên>/Downloads`). Sau đó chạy:
+
+```bash
+mkdir -p ~/khoi-phuc-kho && tar -xzf <tệp tải>.tar.gz -C ~/khoi-phuc-kho
+diff -r -x .obsidian -x .trash -x index ~/khoi-phuc-kho /mnt/d/KhoTriThuc && echo "0 khác biệt"
+git -C ~/khoi-phuc-kho log --oneline -1    # so với: GIT_OPTIONAL_LOCKS=0 git -C /mnt/d/KhoTriThuc log --oneline -1
+```
+
+`-x index` bỏ qua `.git/index`: git tự ghi lại tệp này khi chạy `git status` trên kho (kiểm kho thì dùng `GIT_OPTIONAL_LOCKS=0 git -C /mnt/d/KhoTriThuc status --porcelain --untracked-files=all`), nên chỉ so `git log` như dòng trên. Mất kho thật thì chép `~/khoi-phuc-kho` về vị trí kho; `.obsidian/` không có trong bản sao lưu nên Obsidian sẽ tạo lại cấu hình mặc định. Khôi phục thử xong thì xóa thư mục `~/khoi-phuc-kho` và tệp đã tải.
+
+**Trước lần tải đầu** (01/12/2026, G5-06), lịch sử git kho đã được quét theo bộ mẫu G1-08/D58: mọi blob, commit message, `.git/config`, `.git/logs`. Kết quả 0 giá trị bí mật thật. Commit mới vào kho đều đã qua soát kho trước khi commit (mục Soát kho).
 
 ## MCP Google (G2-01B, spike)
 
