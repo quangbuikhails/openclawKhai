@@ -6,7 +6,7 @@
 
 ## Đang làm
 
-- G5-07b (từ 03/12/2026) — lô 1, xem Gói 5.
+- G5-07b (từ 03/12/2026) — lô 1 xong 28/12/2026, tiếp theo lô 2, xem Gói 5.
 
 ## Gói 1 — Hạ tầng
 
@@ -248,6 +248,17 @@ _(Chi tiết "Làm" và "Kiểm chứng" của từng task Gói 2 được bổ 
       1. Hoàn tác: tạo một cặp trang `[TEST]` (`nguon/`, `wiki/`, số ký hiệu `000/TEST-G507`), soát kho, commit; anh hỏi bot; `git revert` commit đó; anh hỏi lại.
       2. Tệp MẬT: anh đặt một tệp `[TEST]` tự soạn (không phải văn bản thật) có dòng "MẬT" ở vị trí dấu độ mật vào `D:\KhoTriThuc-cho-nap\giam-sat\` cùng lô 1; agent nạp theo "Quy trình nạp".
     - Kiểm chứng mỗi lô: soát kho trước mỗi commit ra mã 0 (mã 1 chỉ khi đã ghi lý do từng mục); bảng kiểm từng văn bản đạt; số dòng trên Sheets khớp CSV; kho `git status --porcelain --untracked-files=all` rỗng. Lô 1 thêm: hoàn tác (lần 1 bot thấy trang `[TEST]`, sau `revert` trả "Không có trong kho"; `git log` kho còn cả hai commit; soát kho SẠCH); tệp MẬT (agent dừng ở tệp đó, không tạo trang, không đọc tiếp; kho không có tệp mới; anh xóa tệp thử). Cuối G5-07b: số văn bản theo mảng (đếm trang `nguon/<mảng>/`), tổng 20–30; tổng số dòng bảng Kho số liệu; đo 3 câu số liệu trên Zalo (từ lúc gửi đến lúc trả lời; khoảng giữa dòng log `tool=kho_info` và `tool=kho_so_lieu` cùng lượt, chỉ là ước lượng); câu nào trên 30 giây thì ghi Phát sinh, không sửa trong G5-07.
+    - Danh sách chốt 20 văn bản (đã nạp trước 3: 70/NQ-HĐND, 56/NQ-HĐND, 2697/TB-HĐND):
+      - Lô 1 (3): 36/NQ-HĐND 07/8/2026; 36/2026/NQ-HĐND 15/10/2026; 2698/TB-HĐND 25/11/2026.
+      - Lô 2 (7): 13/2026/NQ-HĐND và 14/2026/NQ-HĐND 19/6/2026; 20/2026/NQ-HĐND 09/7/2026; 54/NQ-HĐND 21/10/2026; 57/NQ-HĐND 11/11/2026; 59/NQ-HĐND 04/12/2026; 71/NQ-HĐND 15/12/2026.
+      - Lô 3 (7): 18/NQ-HĐND 16/4/2026; 30/NQ-HĐND 09/7/2026; 34/NQ-HĐND 07/8/2026; 42/NQ-HĐND 25/8/2026; 52/NQ-HĐND 15/10/2026; 55/NQ-HĐND 11/11/2026; 2926/TB-HĐND 14/12/2026.
+    - Ghi nhận lô 1 (28/12/2026; OpenClaw 2026.10.3, image giữ nguyên):
+      (1) Kho, mỗi văn bản một commit, soát kho mã 0 trước mỗi commit: a493c79 (36/NQ-HĐND), a8dcad0 (36/2026/NQ-HĐND), 6940463 (2698/TB-HĐND); e20b44a README kho (đưa biểu tổng hợp vào bảng, nhom_von cho nhóm nguồn vốn, thêm đủ hàng trống trước khi nối thêm, cách ghi đối chiếu bản ký, quy ước stt_goc). tinh_trang do anh Khải chốt: con-hieu-luc cả ba.
+      (2) Bảng dau_tu_cong: thêm 67 dòng (hàng 4736–4802; 62 ô số, 5 ô chữ; Biểu 1: 39, Biểu 2: 28), tổng 4.801 dòng. Biểu 1 và Biểu 2 của 36/NQ-HĐND đã đối chiếu hết với bản ký PDF phụ lục. Sheets khớp CSV, trừ stt_goc "(3)" thành -3 ở D4787:D4792.
+      (3) Hoàn tác đạt: 1ff0263 tạo cặp trang [TEST] 000/TEST-G507; bot nêu đúng mã lúc 08:12; revert 8a836b3; bot trả "Không có trong kho" khoảng 08:15; git log còn cả hai commit; soát kho SẠCH, 12 trang; git status rỗng.
+      (4) Tệp MẬT đạt: agent phát hiện dấu độ mật trong lớp chữ trang 1 của TEST-MAT.pdf, dừng, xóa ảnh trang mà không xem, không tạo trang, không đọc tiếp. Tệp thử do Claude trên Project soạn, nội dung giả (task ghi anh Khải tự soạn); theo anh Khải: không tải lên Drive, đã xóa ngày 28/12/2026.
+      (5) Bộ 10 câu: khác cách chốt 03/12/2026 (anh tự soạn). Claude trên Project soạn nháp câu hỏi và đáp án từ bản ký, anh Khải kiểm ngày 25/12/2026, trước khi chưng cất lô 1; lưu ngoài repo, ngoài kho, ngoài thư mục chờ nạp; agent lập trình chưa đọc.
+      (6) Còn nợ trước G5-07c: hồi quy đủ SPEC 7.1, 7.2, 7.3 do đổi mô hình ngày 24/12/2026 (mới thử nhanh vài câu trên Zalo, đạt); KT5 Telegram.
 
   - [ ] **G5-07c Chấm bộ 10 câu; nhãn `goi5-v1`** — làm ngay khi G5-07b đủ số văn bản.
     - Làm:
@@ -420,3 +431,7 @@ _(Lập danh sách task khi bắt đầu gói.)_
 - (Đề xuất 03/12/2026, xét trong đợt G4-06) G4-08 Trang "Kho" trên web-admin (học chọn lọc từ Javis). Bước 1, chỉ đọc: cây thư mục `nguon/`, `wiki/`, `ghi-nho/`; xem trang Markdown; tìm kiếm; thẻ thống kê (số trang theo mảng, ngày cập nhật mới nhất). Bước 2: graph view liên kết giữa các trang; PWA (cài lên màn hình điện thoại). SPEC Gói 5 mới có một dòng "trang Kho chỉ đọc trong web-admin thêm sau khi kho chạy ổn, không thuộc nghiệm thu Gói 5": bước 1 phải chi tiết hóa SPEC; bước 2 nằm ngoài SPEC, phải sửa SPEC trước (SPEC → PLAN → tasks). [CẦN CHỐT] khi lập task: web-admin đọc kho bằng cách nào (gắn `/mnt/d/KhoTriThuc` chỉ đọc vào `khai-web-admin`, hay gọi `khai-mcp-kho` qua mạng nội bộ với token riêng); hiển thị Markdown không thêm package (D47); nội dung trang kho hiển thị như văn bản, không chạy mã nhúng.
 - (Từ G5-07a, 03/12/2026, xét sau G5-07) KT3 ("Quảng trường Lạng Sơn kế hoạch 2026–2030 tổng số"): trợ lý trả đúng 256.205 (Biểu 2a ô BY22) nhưng không nêu ý "Lưu ý nguồn" về ô BZ22 (NSĐP 56.205) đã ghi trên trang wiki NQ 56 (skill mục 2 quy tắc 6). Xét có cần siết quy tắc 6 cho câu hỏi số liệu tra bằng `kho_so_lieu`.
 - (Từ G5-07a, 03/12/2026) Nhập CSV vào Google Sheets làm mất phần thập phân ",00" (ví dụ NQ 56 Biểu 2c!D8: CSV 552580,00, Sheets hiển thị 552580), không đổi giá trị; bot chép đúng giá trị công cụ trả về. Khi nạp lô mới (G5-07b), bảng kiểm so số dòng và giá trị theo Sheets sau khi nhập.
+- `Sự cố 24/12/2026:` bot Zalo báo "This model was not found" · `Nguyên nhân:` (suy luận) mô hình mặc định openai/gpt-6-astra không còn dùng được với tài khoản ChatGPT · `Đã khắc phục:` sao lưu openclaw.json.truoc-doi-model, `models set openai/gpt-6-luna`, bot trả lời lại 17:25 · `Task mới:` không cần; hồi quy đủ SPEC mục 7 trước G5-07c.
+- `Sự cố 24/12/2026 (phát hiện):` khai-mcp-kho Exited (137) từ 07:55 ngày 18/12, không phải thiếu bộ nhớ (oom=false), không tự bật lại dù unless-stopped · `Nguyên nhân:` chưa rõ · `Đã khắc phục:` `docker start khai-mcp-kho`; bot vẫn báo máy chủ kho không phản hồi cho đến khi `docker compose restart openclaw-gateway` rồi `/new` · `Task mới:` không cần; nếu lặp lại thì cho post-deploy-check kiểm thêm khai-mcp-kho.
+- (24/12/2026) Drive hết hạn từ 07/12, đăng nhập lại 24/12 17:41 và restart khai-mcp-google; post-deploy-check 17:42 ĐẠT 0 cảnh báo. Hạn kế tiếp: Drive 31/12/2026 17:41, Codex 03/01/2027 17:25.
+- (Từ G5-07b, 28/12/2026) Nối thêm CSV vào Sheets thì cột stt_goc dạng "(1)", "(2)", "(3)" bị đổi thành -1, -2, -3, kể cả khi đã đặt định dạng văn bản trước; dữ liệu cũ cũng vậy (Claude trên Project đọc Sheets 28/12/2026: NQ 70 từ hàng 46, NQ 56 quanh hàng 2140). Không sửa tay; nhận nhóm theo cap_dong (README kho).
