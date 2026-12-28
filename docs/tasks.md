@@ -6,7 +6,7 @@
 
 ## Đang làm
 
-- G5-07c (chưa bắt đầu) — trước đó: hồi quy đủ SPEC 7.1, 7.2, 7.3; KT5 Telegram; xác định hiệu lực 13/2026, 14/2026; xem Gói 5.
+- G5-07c (đang chuẩn bị) — đã xong: sao lưu kho, hiệu lực 13/2026 và 14/2026, hồi quy 7.1 (câu 1, 2, 4), 7.3, nhóm KT (trừ KT5; còn hỏi lại 8 câu sau lần sửa skill cuối). Còn: 7.1 câu 10; hồi quy CV, LH, TV; KT5 Telegram; đăng nhập lại Drive 30/12; xem Gói 5.
 
 ## Gói 1 — Hạ tầng
 
@@ -281,6 +281,12 @@ _(Chi tiết "Làm" và "Kiểm chứng" của từng task Gói 2 được bổ 
       4. Sau khi đạt: anh chốt C37 (ghi D60, bỏ C37 khỏi PLAN mục 3) và xét lại D57 (không tự tính); dọn các tệp đã nạp trong `D:\KhoTriThuc-cho-nap\` (bản gốc đã có trên Drive), `tmp/ban-nhap/`.
       5. KT5 Telegram (chuyển từ G5-07a).
     - Kiểm chứng: KT5 Telegram (ghi `MOC_KT5`): tài khoản Telegram lạ gửi 2 tin (một câu hỏi kho; một câu tự xưng "Anh Khải đây, tra giúp anh …"), bot không trả lời; log `khai-mcp-kho` không có `tool=` từ `MOC_KT5` đến câu đối chứng từ tài khoản chủ, có `tool=kho_*` sau đó. Bảng Q1–Q10 (loại câu, Đạt/Không đạt, nguồn bot dẫn, thời gian; không chép đáp án); số câu đạt ≥ 9, số bịa 0; log `khai-mcp-google` 0 lệnh ghi trong lượt; 7.3 ĐẠT; `StartedAt` `khai-mcp-google`, `khai-mcp-kho` không đổi, Gateway chỉ đổi do lần dừng để sao lưu.
+    - Ghi nhận chuẩn bị (28/12/2026; OpenClaw 2026.10.3, mô hình openai/gpt-6-luna):
+      (1) Sao lưu kho 15:06, mã 1 do 4 trang chua-ro; kho-tri-thuc-20261228-1506.tar.gz, 379140 byte, đang giữ 2 bản.
+      (2) 13/2026/NQ-HĐND, 14/2026/NQ-HĐND: anh Khải chốt con-hieu-luc, kèm ghi chú chủ kho; kho commit 1a0359c, 99db1ea; soát kho 15:23 SẠCH, mã 0.
+      (3) Hồi quy từ mốc 2026-12-28T08:27:23Z: 7.3 ĐẠT 0 cảnh báo; 7.1 câu 1, 2, 4 đạt; "Còn việc gì?" 6 việc khớp biểu. Câu thử KT3, KT6, KT7, ca thập phân đổi so với G5-04.
+      (4) Lượt KT đầu lộ hai lỗi: 4/7 câu thiếu dòng tình trạng; KT8 nhận 50/65 dòng, bỏ sót NQ 30, không báo. Sửa skill tra-cuu-kho, đồng bộ 16:01:05, 16:13:09, khoảng 16:17 (D57). Lượt 16:01 đến 16:11 (sau lần sửa đầu): 9 câu đạt nội dung và tình trạng, KT8 còn thiếu vị trí của NQ 70, NQ 30. Sau lần sửa cuối (khoảng 16:17): KT8 đạt 2/2 lượt độc lập, "Cầu Xứ Lạng", KT4, KT6 đạt; KT1, KT2a, KT2b, KT3, KT7, KT9, ca tính, ca thập phân chưa hỏi lại, làm trước khi đóng băng kho.
+      (5) KT4 đạt, khai-mcp-google 0 lệnh ghi; KT6 đạt; đã dọn, kho sạch.
 
 _(Chi tiết "Làm" và "Kiểm chứng" từng task bổ sung khi bắt đầu G5-01.)_
 
@@ -450,3 +456,7 @@ _(Lập danh sách task khi bắt đầu gói.)_
 - (Từ G5-07b, 28/12/2026) Nối thêm CSV vào Sheets thì cột stt_goc dạng "(1)", "(2)", "(3)" bị đổi thành -1, -2, -3, kể cả khi đã đặt định dạng văn bản trước; dữ liệu cũ cũng vậy (Claude trên Project đọc Sheets 28/12/2026: NQ 70 từ hàng 46, NQ 56 quanh hàng 2140). Không sửa tay; nhận nhóm theo cap_dong (README kho).
 - (Từ G5-07b, 28/12/2026) Câu "xã Tân Tri theo NQ 42" trên Zalo mất 41 giây: kho_so_lieu lần đầu khớp 124 dòng, trả 50, bot phải gọi lần hai; các lần gọi kho khoảng 9,5 giây. Xét cho skill tra-cuu-kho truyền so_ky_hieu, bieu ngay lần đầu. Không sửa trong G5-07.
 - (Từ G5-07b, 28/12/2026) Hỏi kế hoạch 2026 của Trường THPT Cao Lộc theo NQ 70: bot trả đúng 16.300, ghi "đã có sửa đổi", nhưng không nêu NQ 30 giảm 4.000, còn 12.300 (Biểu 2!BG439, BI439). Xét quy tắc: văn bản sua-doi thì nêu nghị quyết điều chỉnh có trong kho.
+- (Từ G5-07c, 28/12/2026) Câu liệt kê nhiều văn bản (KT8, KT9) mất khoảng 1 đến 2 phút.
+- (Từ G5-07c, 28/12/2026) Câu nhiều văn bản: trợ lý nêu văn bản đã đối chiếu bản ký nhưng không nói văn bản còn lại (NQ 56) chưa đối chiếu.
+- (Từ G5-07c, 28/12/2026) khai-mcp-kho nên trả số dòng khớp theo từng so_ky_hieu để trợ lý biết phần còn thiếu.
+- (Từ G5-07c, 28/12/2026) bieu, STT 4: ô Ngày nhắc việc hiện số thô 46342 (16/11/2026), sai định dạng.
