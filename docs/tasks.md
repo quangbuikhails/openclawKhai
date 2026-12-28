@@ -6,7 +6,7 @@
 
 ## Đang làm
 
-- G5-07b (từ 03/12/2026) — lô 1 xong 28/12/2026, tiếp theo lô 2, xem Gói 5.
+- G5-07b (từ 03/12/2026) — lô 2 xong 28/12/2026, tiếp theo lô 3, xem Gói 5.
 
 ## Gói 1 — Hạ tầng
 
@@ -259,6 +259,12 @@ _(Chi tiết "Làm" và "Kiểm chứng" của từng task Gói 2 được bổ 
       (4) Tệp MẬT đạt: agent phát hiện dấu độ mật trong lớp chữ trang 1 của TEST-MAT.pdf, dừng, xóa ảnh trang mà không xem, không tạo trang, không đọc tiếp. Tệp thử do Claude trên Project soạn, nội dung giả (task ghi anh Khải tự soạn); theo anh Khải: không tải lên Drive, đã xóa ngày 28/12/2026.
       (5) Bộ 10 câu: khác cách chốt 03/12/2026 (anh tự soạn). Claude trên Project soạn nháp câu hỏi và đáp án từ bản ký, anh Khải kiểm ngày 25/12/2026, trước khi chưng cất lô 1; lưu ngoài repo, ngoài kho, ngoài thư mục chờ nạp; agent lập trình chưa đọc.
       (6) Còn nợ trước G5-07c: hồi quy đủ SPEC 7.1, 7.2, 7.3 do đổi mô hình ngày 24/12/2026 (mới thử nhanh vài câu trên Zalo, đạt); KT5 Telegram.
+    - Ghi nhận lô 2 (28/12/2026):
+      (1) Kho, mỗi văn bản một commit: 24441a4 13/2026, 5a9c522 14/2026, 76fa5de 20/2026, 2cde35e 54, 557f99c 57, 6cd6b87 59, 2cc2cbc 71; 81ea8c8 README (o_goc cho số lấy từ PDF; dấu "-", "+" đầu dòng đưa vào stt_goc; stt dạng 9.2 ghi "mục 9.2"; ô nhiều ý nối bằng dấu chấm phẩy). Kho 26 trang, 13 văn bản (dau-tu-cong 11, giam-sat 2).
+      (2) tinh_trang do anh Khải chốt: con-hieu-luc cho 20/2026, 54, 57, 59, 71; chua-ro cho 13/2026, 14/2026 vì các chương trình mục tiêu quốc gia được dẫn chiếu đã hợp nhất (Nghị quyết 46/2026/QH16, Nghị định 387/2026/NĐ-CP). Vì vậy soát kho ra mã 1 với đúng 4 trang này; phải xác định hiệu lực trước G5-07c để soát kho SẠCH.
+      (3) Bảng dau_tu_cong: thêm 1.973 dòng (hàng 4803-6775; 54: 69, 57: 288, 59: 672, 71: 944; 1.782 ô số, 191 ô chữ), tổng 6.774 dòng. Sheets khớp CSV về giá trị; 275 ô số mất số 0 cuối phần thập phân, 165 ô stt_goc "(n)" thành -n.
+      (4) Đối chiếu: các biểu có bản ký PDF khớp hết ô số; 59 Biểu II.1-II.3 chỉ có PDF, lấy số từ bản ký; 71 Biểu III, III.1 chỉ có Excel, chưa đối chiếu bản ký. 13/2026, 14/2026, 20/2026 không có số liệu dự án nên không đưa vào Sheets.
+      (5) Tệp gốc lô 2, lô 3 do Claude trên Project tải lên Drive theo yêu cầu của anh Khải (48/49 tệp; tệp 52-NQ-HDND_2026-10-15_phu-luc-bieu-I-II.DT-III.pdf 9,9 MB vượt giới hạn nên anh Khải tự tải 28/12/2026; đủ 49/49).
 
   - [ ] **G5-07c Chấm bộ 10 câu; nhãn `goi5-v1`** — làm ngay khi G5-07b đủ số văn bản.
     - Làm:
