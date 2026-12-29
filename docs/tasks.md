@@ -6,7 +6,7 @@
 
 ## Đang làm
 
-- G5-07c (đang chuẩn bị) — đã xong: sao lưu kho, hiệu lực 13/2026 và 14/2026, hồi quy 7.1 (câu 1, 2, 4), 7.3, nhóm KT (trừ KT5; còn hỏi lại 8 câu sau lần sửa skill cuối). Còn: 7.1 câu 10; hồi quy CV, LH, TV; KT5 Telegram; đăng nhập lại Drive 30/12; xem Gói 5.
+- G5-07c (đang chuẩn bị) — đã xong: sao lưu kho, hiệu lực 13/2026 và 14/2026, nhãn `chi_tieu` ở bảng Kho số liệu, hồi quy nhóm B đạt 9/9 trên openai/gpt-6.1-sol (29/12/2026). Còn: nhóm A (7.3; 7.1 câu 1, 2, 4); nhóm C (KT4, KT6); 7.1 câu 10; hồi quy CV, LH, TV; KT5 Telegram; đăng nhập lại Drive 30/12; xem Gói 5.
 
 ## Gói 1 — Hạ tầng
 
@@ -287,6 +287,11 @@ _(Chi tiết "Làm" và "Kiểm chứng" của từng task Gói 2 được bổ 
       (3) Hồi quy từ mốc 2026-12-28T08:27:23Z: 7.3 ĐẠT 0 cảnh báo; 7.1 câu 1, 2, 4 đạt; "Còn việc gì?" 6 việc khớp biểu. Câu thử KT3, KT6, KT7, ca thập phân đổi so với G5-04.
       (4) Lượt KT đầu lộ hai lỗi: 4/7 câu thiếu dòng tình trạng; KT8 nhận 50/65 dòng, bỏ sót NQ 30, không báo. Sửa skill tra-cuu-kho, đồng bộ 16:01:05, 16:13:09, khoảng 16:17 (D57). Lượt 16:01 đến 16:11 (sau lần sửa đầu): 9 câu đạt nội dung và tình trạng, KT8 còn thiếu vị trí của NQ 70, NQ 30. Sau lần sửa cuối (khoảng 16:17): KT8 đạt 2/2 lượt độc lập, "Cầu Xứ Lạng", KT4, KT6 đạt; KT1, KT2a, KT2b, KT3, KT7, KT9, ca tính, ca thập phân chưa hỏi lại, làm trước khi đóng băng kho.
       (5) KT4 đạt, khai-mcp-google 0 lệnh ghi; KT6 đạt; đã dọn, kho sạch.
+      (6) (29/12/2026) Đính chính ý (3) đến (5): kết quả ngày 28/12 chạy trên gpt-5.6-sol, không phải gpt-6-luna (nhật ký phiên 08:00 đến 09:59 UTC: 71 lượt gọi mô hình, tất cả gpt-5.6-sol), nên nhóm A, B, C phải chạy lại. Áp dụng cho cả tiêu đề ghi nhận lô 3 của G5-07b (28/12/2026).
+      (7) (29/12/2026) Mô hình: gpt-6-luna có hiệu lực thật từ 08:03; KT8 bỏ sót 70/NQ-HĐND 2/5 lượt dù nhận đủ dòng. Thử gpt-6.1-sol cùng skill: KT8 đạt 3/3. Anh Khải chốt đổi mặc định sang openai/gpt-6.1-sol lúc 15:36 (sao lưu openclaw.json.truoc-61sol).
+      (8) (29/12/2026) Skill tra-cuu-kho: câu trả lời tối đa 1.500 ký tự, không quá 1.800; từ 3 văn bản thì gộp nguồn, tình trạng; ô dẫn là `o_goc` của chính dòng chứa số; ưu tiên số sau điều chỉnh; ví dụ không dùng dữ liệu thật. Đồng bộ lần cuối 10:50:40.
+      (9) (29/12/2026) Bảng Kho số liệu: 21 cặp cột trùng tên `chi_tieu` (516 cặp ô, 356 khác giá trị) ở NQ 18, 30, 52, 71; thêm nhãn vào 1.380 ô cột G lúc 10:16; so từng ô đạt. Phiên bản quay lui: truoc-sua-chi_tieu-20261229. Kho 5 commit c63a55d, 132cccc, 01ad14b, f6bac37, f9b7b1f; soát kho SẠCH.
+      (10) (29/12/2026) Kết quả nhóm B trên gpt-6.1-sol, 15:18 đến 15:43: đạt 9/9; khai-mcp-google 0 lệnh.
 
 _(Chi tiết "Làm" và "Kiểm chứng" từng task bổ sung khi bắt đầu G5-01.)_
 
@@ -308,7 +313,7 @@ _(Lập danh sách task khi bắt đầu gói.)_
 - (Từ G1-04, đối chiếu ở G1-05) Rà công cụ của trợ lý (danh mục có 8 công cụ): `mcp__codex_apps__sites_create_schedule` và `sites_get_site` (Codex Sites, tạo lịch trên đám mây OpenAI, không bị phương án A chặn); `openclaw__browser` (có `importprofile` sao chép cookie); `openclaw__web_fetch`; `openclaw__skill_workshop`; ba công cụ còn lại: `openclaw__memory_search`, `openclaw__sessions_list`, `openclaw__show_widget`. Tra tài liệu cách chặn trước; tên mẫu chặn chưa kiểm chứng.
 - (Từ G1-04, đối chiếu ở G1-05) Phiên main đang ở chế độ elevated: tra ý nghĩa và quyết định có tắt không.
 - (Từ G1-04, đối chiếu ở G1-05) Tra cứu bộ nhớ ngữ nghĩa lỗi do hết tín dụng OpenAI API (embeddings 429), đang chạy chế độ từ khóa. Tra khóa nào đang dùng và lấy từ đâu. Không nạp tiền, không chạy `memory status --index` khi chưa quyết.
-- (Từ G1-04, đối chiếu ở G1-05) Ngày 16/10/2026 `models status` ghi Default là `openai/gpt-6-astra` (khớp Ghi nhận G1-02), nhưng thẻ trạng thái trong Control UI hiện `openai/gpt-5.6-sol`. Chưa rõ nguyên nhân; đối chiếu ở G1-05. Không sửa dòng G1-02. Cập nhật 16/10/2026: phiên main dùng `gpt-5.6-sol` trong khi `models status` ghi `gpt-6-astra`, vẫn chưa giải thích được.
+- (Từ G1-04, đối chiếu ở G1-05) Ngày 16/10/2026 `models status` ghi Default là `openai/gpt-6-astra` (khớp Ghi nhận G1-02), nhưng thẻ trạng thái trong Control UI hiện `openai/gpt-5.6-sol`. Chưa rõ nguyên nhân; đối chiếu ở G1-05. Không sửa dòng G1-02. Cập nhật 16/10/2026: phiên main dùng `gpt-5.6-sol` trong khi `models status` ghi `gpt-6-astra`, vẫn chưa giải thích được. Cập nhật 29/12/2026: đã rõ nguyên nhân là chỗ ghim ở `agents.entries.main.model` (xem sự cố 29/12/2026).
 - (Từ G1-04, ưu tiên cao) Đăng nhập Codex còn hạn 9 ngày tính từ 16/10/2026, tức khoảng 25/10/2026. Chưa kiểm chứng OpenClaw có tự gia hạn không. Trước khi hết hạn anh Khải phải biết cách đăng nhập lại (lệnh cụ thể tra tài liệu OpenClaw, ghi vào `deploy/README.md` khi làm). Việc tự kiểm tra hạn đăng nhập và báo qua Telegram (dòng "Đề xuất" bên dưới) nâng lên ưu tiên cao: đề xuất làm sớm trong Gói 2, không để sau Gói 2.
 - (Đề xuất, nâng ưu tiên: làm sớm trong Gói 2, xem dòng trên) Việc định kỳ tự kiểm tra kênh và hạn đăng nhập Codex, báo qua Telegram khi có lỗi.
 - (Từ G1-05, việc 2, 17/10/2026; chưa kiểm chứng) Công cụ `openclaw` (hiện là `openclaw_direct__openclaw`) cho trợ lý đề nghị đổi cấu hình bền vững (`config set/unset`, khởi động lại Gateway, cài plugin, tạo agent); phiên ở chế độ Full Access thì áp dụng ngay không hỏi (docs.openclaw.ai `cli/openclaw`, `gateway/permission-modes`). Docs ghi "Without those settings or sandboxing, the default is full access", nên phiên main có thể đang ở Full Access mặc định. Docs không liệt kê khóa nào bị cấm đổi, chưa rõ trợ lý có sửa được `tools.deny` hay `elevated` của chính nó không. Đã đưa `openclaw`, `openclaw_direct__openclaw`, `gateway`, `plugins`, `secrets`, `codex_plugins` vào deny (nhóm 5); chưa kiểm chứng tên có tiền tố `openclaw_direct__` có khớp deny không.
@@ -460,3 +465,8 @@ _(Lập danh sách task khi bắt đầu gói.)_
 - (Từ G5-07c, 28/12/2026) Câu nhiều văn bản: trợ lý nêu văn bản đã đối chiếu bản ký nhưng không nói văn bản còn lại (NQ 56) chưa đối chiếu.
 - (Từ G5-07c, 28/12/2026) khai-mcp-kho nên trả số dòng khớp theo từng so_ky_hieu để trợ lý biết phần còn thiếu.
 - (Từ G5-07c, 28/12/2026) bieu, STT 4: ô Ngày nhắc việc hiện số thô 46342 (16/11/2026), sai định dạng.
+- `Sự cố 29/12/2026:` bot báo "This model was not found" từ 07:39 · `Nguyên nhân:` `agents.entries.main.model` và phiên `agent:main:main` cùng ghim openai/gpt-5.6-sol, mô hình OpenAI ngừng từ 23/12/2026 (nhật ký phiên: còn trả lời đến 01:09 ngày 29/12) · `Đã khắc phục:` `config unset agents.entries.main.model`; `/model default`, `/new` trên Zalo; bot chạy lại 08:03 · `Task mới:` không cần.
+- (29/12/2026) Đính chính sự cố 24/12/2026: lệnh `models set` hôm đó chỉ đổi mặc định chung, chưa gỡ chỗ ghim; suy luận gpt-6-astra không dùng được chưa được kiểm chứng.
+- (Từ G5-07c, 29/12/2026) `scripts/post-deploy-check.sh` nên kiểm mô hình bằng `models status --agent main` và so với `models list`, vì `models status --check` vẫn trả mã 0 khi mô hình đã ngừng. Sau mỗi lần đăng nhập lại Codex, kiểm `/status` trên Zalo.
+- (Từ G5-07c, 29/12/2026) Tin Zalo dài quá 2.000 ký tự bị cắt mất phần sau (câu trả lời 08:16 dài 2.265 ký tự).
+- (Từ G5-07c, 29/12/2026) Lượt KT8 09:36: đầu ra `kho_so_lieu` bị cắt, bot mất 3 dòng mà không báo.
