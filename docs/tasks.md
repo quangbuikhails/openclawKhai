@@ -6,7 +6,7 @@
 
 ## Đang làm
 
-- G5-07c (đang chuẩn bị) — đã xong: sao lưu kho, hiệu lực 13/2026 và 14/2026, nhãn `chi_tieu` ở bảng Kho số liệu, hồi quy nhóm B đạt 9/9 trên openai/gpt-6.1-sol (29/12/2026). Còn: nhóm A (7.3; 7.1 câu 1, 2, 4); nhóm C (KT4, KT6); 7.1 câu 10; hồi quy CV, LH, TV; KT5 Telegram; đăng nhập lại Drive 30/12; xem Gói 5.
+- G5-07c (đang hồi quy) — đã xong trên openai/gpt-6.1-sol: nhóm A (7.3; 7.1 câu 1, 2, 4), B (9/9), C (KT4, KT6), D (CV1–CV7, 7.1 câu 10); Bước 69 đăng nhập lại Codex (hạn 11/01/2027), Drive (hạn 08/01/2027), sao lưu kho 01/01/2027. Còn: nhóm E (LH1–LH4), F (TV1–TV17), G (KT5 Telegram); dọn media/inbound; đóng băng kho; chấm bộ 10 câu; xem Gói 5.
 
 ## Gói 1 — Hạ tầng
 
@@ -292,6 +292,9 @@ _(Chi tiết "Làm" và "Kiểm chứng" của từng task Gói 2 được bổ 
       (8) (29/12/2026) Skill tra-cuu-kho: câu trả lời tối đa 1.500 ký tự, không quá 1.800; từ 3 văn bản thì gộp nguồn, tình trạng; ô dẫn là `o_goc` của chính dòng chứa số; ưu tiên số sau điều chỉnh; ví dụ không dùng dữ liệu thật. Đồng bộ lần cuối 10:50:40.
       (9) (29/12/2026) Bảng Kho số liệu: 21 cặp cột trùng tên `chi_tieu` (516 cặp ô, 356 khác giá trị) ở NQ 18, 30, 52, 71; thêm nhãn vào 1.380 ô cột G lúc 10:16; so từng ô đạt. Phiên bản quay lui: truoc-sua-chi_tieu-20261229. Kho 5 commit c63a55d, 132cccc, 01ad14b, f6bac37, f9b7b1f; soát kho SẠCH.
       (10) (29/12/2026) Kết quả nhóm B trên gpt-6.1-sol, 15:18 đến 15:43: đạt 9/9; khai-mcp-google 0 lệnh.
+      (11) (01/01/2027) Hồi quy nhóm A, C trên gpt-6.1-sol: 7.1 câu 1, 2, 4 và "Còn việc gì?" 6 việc STT 2–7 đạt (29/12 15:51–15:53); KT4 18:37, KT6 18:38–18:39 ngày 01/01 đạt, khai-mcp-google 0 lệnh, kho sạch f9b7b1f. Lượt KT4 18:34 báo "Không có trong kho" do trang thử chưa tạo, không tính.
+      (12) (01/01/2027) Đăng nhập lại (Bước 69): sao lưu ~/.openclaw.truoc-dangnhap6 (467 MB, 700) khi Gateway dừng 18:46, bật lại, live sau ~105 giây; models auth login --device-code: Codex hạn 11/01/2027 18:53 (expiresAt 1799668402146), agents.entries.main.model vẫn chưa đặt, /status Zalo 18:54 gpt-6.1-sol không ghim; Drive đăng nhập lại (lần đầu dán nhầm link auth.openai.com còn trong clipboard → "Sai mã state", lần ba đạt), docker restart khai-mcp-google StartedAt 2027-01-01T12:09:57Z, log "drive: bật"; post-deploy-check 19:11 ĐẠT 0 cảnh báo (Drive hạn 08/01/2027 19:09; media/inbound 10 thư mục, 1 MB, quá 14 ngày, dọn sau nhóm F); sao-luu-kho 19:12: soát SẠCH, kho-tri-thuc-20270101-1912.tar.gz 454.260 byte, giữ 3 bản. Log mcp-google lưu ~/khai-logs/mcp-google-20270101-1855.log và -19xx.log. Còn ~/.openclaw.truoc-dangnhap5 chờ xóa. models status in "Utility model: openai/gpt-5.6-luna (provider default)" (xem Phát sinh).
+      (13) (01/01/2027) Nhóm D trên gpt-6.1-sol, Zalo /new 20:15, mốc ~/khai-logs/moc-g507c-nhomD.txt = 2027-01-01T13:30:11Z (đặt muộn, sau CV7): CV1 20:31–20:34 bot hỏi "hôm nay (01/01/2027) hay thứ Sáu tuần sau (08/01/2027)", "tuần sau" → lưu STT 8 hạn 08/01, nhắc 05/01 ("ok" → "đã lưu" khoảng 1 phút); CV2 20:16 xác nhận → "thôi" → không thêm; CV3 20:34–20:36 "Hạn khi nào anh?", "chưa có hạn" → STT 9, H và N trống; CV6 + CV4 20:38: sửa tay H9 = 30/12/2026 (N9 kỳ vọng 25/12/2026, anh Khải đối chiếu), bot trả hạn mới, STT 8 vào nhóm quá hạn, STT 9 không hạn cuối, không có log sửa tay; CV5 20:39 STT 9 Đã xong qua xác nhận; CV7 20:20 Telegram lưu STT 8 "[TEST] D7" hạn 12/01 nhắc 08/01 (hạn−3 rơi thứ Bảy, lùi thứ Sáu), Zalo 20:20 thấy 7 việc; 7.1 câu 10 20:21 tách 3 ý, báo không thấy D1 và không tự tạo, đề xuất hai mục còn lại chờ xác nhận, không tạo Automations. Dọn: Hủy STT 8 (D7) 20:23 và STT 8 (D1) 20:40 qua bot, gỡ [Nhắc], [Hạn]; xóa nội dung A9:M10 giữ N, xóa dòng log stt 8, 9. Log khai-mcp-google từ mốc: task_add 2, task_set_status 2, task_list 5, date_today 1, không cal_*, drive_*, task_set_due; automations list --all vẫn 6. Kết luận nhóm D ĐẠT.
 
 _(Chi tiết "Làm" và "Kiểm chứng" từng task bổ sung khi bắt đầu G5-01.)_
 
@@ -470,3 +473,6 @@ _(Lập danh sách task khi bắt đầu gói.)_
 - (Từ G5-07c, 29/12/2026) `scripts/post-deploy-check.sh` nên kiểm mô hình bằng `models status --agent main` và so với `models list`, vì `models status --check` vẫn trả mã 0 khi mô hình đã ngừng. Sau mỗi lần đăng nhập lại Codex, kiểm `/status` trên Zalo.
 - (Từ G5-07c, 29/12/2026) Tin Zalo dài quá 2.000 ký tự bị cắt mất phần sau (câu trả lời 08:16 dài 2.265 ký tự).
 - (Từ G5-07c, 29/12/2026) Lượt KT8 09:36: đầu ra `kho_so_lieu` bị cắt, bot mất 3 dòng mà không báo.
+- (Từ G5-07c, 01/01/2027) Câu trả lời CV2 chèn đường dẫn nội bộ `/home/node/.openclaw/workspace/skills/cong-viec/SKILL.md` dạng link Markdown khi dẫn quy tắc "Xác nhận trước khi ghi"; lộ cấu trúc workspace. Xét siết AGENTS.md: không nêu đường dẫn tệp, chỉ nói "theo kỹ năng công việc".
+- (Từ G5-07c, 01/01/2027) `models status` in `Utility model: openai/gpt-5.6-luna (provider default)`; chưa rõ mô hình phụ dùng cho việc gì và còn dùng được không (gpt-5.6-sol đã ngừng 23/12). Tra docs trước khi xét.
+- (Từ G5-07c, 01/01/2027) Gateway `Up 30 hours` lúc 18:46 ngày 01/01, tức tự khởi động lại khoảng 12:46 ngày 31/12/2026, chưa rõ lý do (lần trước 29/12 01:59); xem `RestartCount` và nhật ký quanh giờ đó.
